@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedicApp SaaS | CRM clínico e historia electrónica</title>
+<meta name="description" content="Citas, historias clínicas y cobros en un solo sistema para consultorios, clínicas y redes médicas en Venezuela y Latinoamérica.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f9fa;--w:#fff;--ink:#10263a;--mut:#526777;--line:#dce6ea;--green:#047857;--mint:#e3f5ee;--blue:#145c8c}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1120px,100% - 32px);margin:auto}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:12px}
+p{color:var(--mut)}
+section{padding:72px 0;scroll-margin-top:70px}
+.white{background:var(--w)}
+.btn{display:inline-block;padding:12px 20px;border-radius:8px;background:var(--green);color:#fff;font-weight:800;text-decoration:none;text-align:center;border:2px solid var(--green)}
+.btn.alt{background:transparent;color:var(--blue);border-color:var(--blue)}
+header{position:sticky;top:0;background:var(--w);border-bottom:1px solid var(--line);z-index:5}
+.nav{display:flex;align-items:center;gap:24px;min-height:70px}
+.logo{font-weight:800;font-size:1.2rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo b{display:inline-block;width:30px;text-align:center;border-radius:7px;background:var(--green);color:#fff;margin-right:8px}
+.links{display:flex;gap:22px}
+.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+#menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit;color:var(--ink)}
+.hero{display:grid;grid-template-columns:5fr 6fr;gap:40px;align-items:center}
+.hero p{font-size:1.1rem;margin:18px 0 26px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.browser{background:var(--w);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 24px 50px -28px #145c8c66}
+.bar{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar span{margin-left:10px;font-size:.8rem;color:var(--mut)}
+.shot{aspect-ratio:16/10;display:grid;place-items:center;background:var(--mint)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.tags li{font-size:.85rem;font-weight:600;background:var(--w);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:6px;padding:5px 10px}
+.benefits{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;margin-top:28px}
+.benefits div{border-top:1px solid var(--line);padding:20px 0}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px;align-items:stretch}
+.plan{display:flex;flex-direction:column;background:var(--w);border:1px solid var(--line);border-radius:14px;padding:26px}
+.plan.mid{border:2px solid var(--green)}
+.price{font-size:2.4rem;font-weight:800;color:var(--ink);margin:14px 0}
+.price small{font-size:1rem;color:var(--mut);font-weight:600}
+.plan ul{padding-left:18px;margin:14px 0 24px}
+.plan .btn{margin-top:auto}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+ol{padding-left:22px}
+ol li{margin-bottom:16px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:800}
+details p{margin-top:8px;max-width:70ch}
+.cta{background:var(--ink);color:#fff;text-align:center}
+.cta p{color:#cbd9e3;margin-bottom:24px}
+footer{padding:24px 0;font-size:.9rem;text-align:center;color:var(--mut)}
+@media(max-width:900px){
+ .hero,.plans,.split{grid-template-columns:1fr}
+ #menu{display:block}
+ .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--w);padding:16px;border-bottom:1px solid var(--line)}
+ .links.open{display:flex}
+ .nav>.btn{display:none}
+ .links .btn{display:inline-block;color:#fff}
+}
+@media(min-width:901px){.links .btn{display:none}}
+@media(max-width:600px){.benefits{grid-template-columns:1fr}section{padding:52px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero-bg,main>section:first-child{background:radial-gradient(ellipse at 85% 20%,#d5efe6,transparent 55%),linear-gradient(#fff,var(--bg))}
+.wrap.hero{width:min(1200px,100% - 32px);grid-template-columns:4fr 7fr}
+.peek{width:100%;font-weight:600}
+.btn{transition:filter .15s}.btn:hover{filter:brightness(.9)}
+.tour{background:#e9f2f5}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:28px 0 20px;padding:4px}
+.tabs button{font:600 .95rem Manrope,sans-serif;white-space:nowrap;padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:var(--w);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.panel{display:grid;grid-template-columns:1fr 3fr;gap:32px;align-items:center}
+.panel[hidden]{display:none}
+.from{margin-top:16px;font-weight:800;color:var(--green)}
+.shot img{cursor:zoom-in}
+.shot span{padding:16px;text-align:center;color:var(--mut);overflow-wrap:anywhere}
+dialog{margin:auto;width:min(1300px,96vw);max-height:92vh;border:0;border-radius:12px;padding:12px}
+dialog::backdrop{background:#10263acc}
+dialog img{width:100%;margin-top:10px}
+.scroll{overflow-x:auto;margin-top:36px;background:var(--w);border:1px solid var(--line);border-radius:14px}
+table{width:100%;min-width:620px;border-collapse:collapse;text-align:center}
+th,td{padding:12px 16px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}tbody th{font-weight:600}
+.si{color:var(--green);font-weight:800}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.scroll{position:relative}
+.float{position:fixed;right:16px;bottom:16px;z-index:6;border-radius:99px;box-shadow:0 8px 24px #10263a40}
+footer{padding-bottom:88px}
+@media(max-width:900px){.wrap.hero,.panel{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+ <nav class="wrap nav">
+  <!-- LOGO: reemplaza <b>+</b> por <img src="logo.png" alt="" height="30"> -->
+  <a class="logo" href="#inicio"><b>+</b>MedicApp SaaS</a>
+  <div class="links" id="links">
+   <a href="#capturas">Capturas</a><a href="#funciones">Funciones</a><a href="#planes">3 Planes</a><a href="#whatsapp">WhatsApp API</a><a href="#demo">Demo</a>
+   <a class="btn" data-wa="Hola, quiero solicitar una demo de MedicApp SaaS.">Solicitar demo por WhatsApp</a>
+  </div>
+  <a class="btn" data-wa="Hola, quiero solicitar una demo de MedicApp SaaS.">Solicitar demo por WhatsApp</a>
+  <button id="menu" aria-expanded="false" aria-controls="links">Menú</button>
+ </nav>
+</header>
+
+<main id="inicio">
+<section>
+ <div class="wrap hero">
+  <div>
+   <h1>Citas, historias y cobros sin desorden</h1>
+   <p>El CRM clínico con historia electrónica para consultorios, clínicas y redes médicas en Venezuela y Latinoamérica.</p>
+   <div class="actions">
+    <a class="btn" data-wa="Hola, quiero información sobre MedicApp con WhatsApp API.">Consultar WhatsApp API</a>
+    <a class="btn alt" href="#planes">Ver planes</a>
+    <a class="peek" href="#capturas">Ver el CRM por dentro</a>
+   </div>
+  </div>
+  <div>
+   <div class="browser">
+    <div class="bar"><i></i><i></i><i></i><span>MedicApp SaaS</span></div>
+    <div class="shot">
+     <!-- CAPTURA REAL: pon el archivo junto a index.html (usa datos ficticios, nunca de pacientes) -->
+     <img src="INSERTE_CAPTURA_REAL_MEDICAPP.png" alt="Pantalla del CRM MedicApp" data-ph="Falta la captura principal">
+    </div>
+   </div>
+   <!-- ETIQUETAS: ajústalas a lo que muestre tu captura -->
+   <ul class="tags"><li>Agenda de citas</li><li>Historia del paciente</li><li>Ingresos y egresos</li></ul>
+  </div>
+ </div>
+</section>
+
+<section class="tour" id="capturas">
+ <div class="wrap">
+  <h2>Mira MedicApp por dentro</h2>
+  <p>Elige un módulo. Toca la imagen para verla en grande.</p>
+  <div class="tabs" role="tablist" aria-label="Módulos"><button role="tab" id="t-agenda" aria-controls="p-agenda" aria-selected="true">Agenda</button><button role="tab" id="t-historia" aria-controls="p-historia" aria-selected="false">Historia clínica</button><button role="tab" id="t-finanzas" aria-controls="p-finanzas" aria-selected="false">Ingresos y egresos</button><button role="tab" id="t-farmacia" aria-controls="p-farmacia" aria-selected="false">Órdenes y farmacia</button><button role="tab" id="t-reportes" aria-controls="p-reportes" aria-selected="false">Tablero directivo</button></div>
+   <!-- CAPTURA: capturas/agenda.png -->
+   <div class="panel" role="tabpanel" id="p-agenda" aria-labelledby="t-agenda">
+    <div class="info"><h3>Tu día de un vistazo</h3><p>Las citas organizadas, para saber a quién atiendes y cuándo.</p><p class="from">Disponible desde Consultorio Esencial</p></div>
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Agenda</span></div>
+     <div class="shot"><img src="capturas/agenda.png" alt="Módulo Agenda de MedicApp" data-ph="Falta capturas/agenda.png"></div></div>
+   </div>
+   <!-- CAPTURA: capturas/historia.png -->
+   <div class="panel" role="tabpanel" id="p-historia" aria-labelledby="t-historia" hidden>
+    <div class="info"><h3>Todo sobre el paciente</h3><p>Antecedentes, consultas y documentos reunidos en su ficha.</p><p class="from">Disponible desde Consultorio Esencial</p></div>
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Historia clínica</span></div>
+     <div class="shot"><img src="capturas/historia.png" alt="Módulo Historia clínica de MedicApp" data-ph="Falta capturas/historia.png"></div></div>
+   </div>
+   <!-- CAPTURA: capturas/finanzas.png -->
+   <div class="panel" role="tabpanel" id="p-finanzas" aria-labelledby="t-finanzas" hidden>
+    <div class="info"><h3>Las cuentas claras</h3><p>Lo que entra y lo que sale, registrado en el mismo sistema.</p><p class="from">Disponible desde Consultorio Esencial</p></div>
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Ingresos y egresos</span></div>
+     <div class="shot"><img src="capturas/finanzas.png" alt="Módulo Ingresos y egresos de MedicApp" data-ph="Falta capturas/finanzas.png"></div></div>
+   </div>
+   <!-- CAPTURA: capturas/farmacia.png -->
+   <div class="panel" role="tabpanel" id="p-farmacia" aria-labelledby="t-farmacia" hidden>
+    <div class="info"><h3>Del consultorio a la farmacia</h3><p>Órdenes y farmacia conectadas con la atención.</p><p class="from">Disponible desde Clínica Integral</p></div>
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Órdenes y farmacia</span></div>
+     <div class="shot"><img src="capturas/farmacia.png" alt="Módulo Órdenes y farmacia de MedicApp" data-ph="Falta capturas/farmacia.png"></div></div>
+   </div>
+   <!-- CAPTURA: capturas/reportes.png -->
+   <div class="panel" role="tabpanel" id="p-reportes" aria-labelledby="t-reportes" hidden>
+    <div class="info"><h3>Decisiones con datos</h3><p>Reportes de producción para la dirección.</p><p class="from">Disponible desde Hospital / Red</p></div>
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span>Tablero directivo</span></div>
+     <div class="shot"><img src="capturas/reportes.png" alt="Módulo Tablero directivo de MedicApp" data-ph="Falta capturas/reportes.png"></div></div>
+   </div>
+ </div>
+</section>
+<dialog id="zoom" aria-label="Captura ampliada"><form method="dialog"><button class="btn">Cerrar</button></form><img alt=""></dialog>
+
+<section class="white" id="funciones">
+ <div class="wrap">
+  <h2>Lo que resuelve cada día</h2>
+  <p>Las funciones disponibles dependen del plan que elijas.</p>
+  <div class="benefits">
+   <div><h3>Agenda y recordatorios</h3><p>Organiza las citas y recuerda a cada paciente cuándo le toca venir.</p></div>
+   <div><h3>Historia clínica electrónica</h3><p>Antecedentes, consultas y documentos del paciente en un mismo lugar, sin buscar carpetas.</p></div>
+   <div><h3>Ingresos y egresos</h3><p>Registra lo que entra y lo que sale para saber cómo cerró el día.</p></div>
+   <div><h3>Órdenes, farmacia y presupuestos</h3><p>Desde Clínica Integral, lleva estos procesos junto a la atención del paciente.</p></div>
+   <div><h3>Reportes directivos</h3><p>En Hospital / Red, consulta la producción y el tablero para la dirección.</p></div>
+   <div><h3>Equipo y especialidades</h3><p>Gestiona tu equipo y, según el plan, médicos y especialidades.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="planes">
+ <div class="wrap">
+  <h2>Elige el plan según el tamaño de tu operación</h2>
+  <div class="plans">
+   <article class="plan">
+    <h3>Consultorio Esencial</h3><div class="price">$29,00<small>/mes</small></div><p>8 funciones</p>
+    <ul><li>Agenda</li><li>Historia clínica</li><li>Equipo</li><li>Documentos</li><li>Recordatorios</li><li>Ingresos</li><li>Egresos</li><li>Ajustes</li></ul>
+    <a class="btn alt" data-wa="Hola, me interesa el plan Consultorio Esencial ($29,00/mes) de MedicApp.">Elegir Consultorio Esencial</a>
+   </article>
+   <article class="plan mid">
+    <h3>Clínica Integral</h3><div class="price">$59,00<small>/mes</small></div><p>12 funciones</p>
+    <ul><li>Todo lo de Consultorio Esencial</li><li>Órdenes</li><li>Farmacia</li><li>Presupuestos</li><li>Médicos y especialidades</li></ul>
+    <a class="btn" data-wa="Hola, me interesa el plan Clínica Integral ($59,00/mes) de MedicApp.">Elegir Clínica Integral</a>
+   </article>
+   <article class="plan">
+    <h3>Hospital / Red</h3><div class="price">$99,00<small>/mes</small></div><p>13 funciones</p>
+    <ul><li>Todo lo de Clínica Integral</li><li>Reportes de producción</li><li>Equipo ilimitado</li><li>Tablero directivo</li></ul>
+    <a class="btn alt" data-wa="Hola, me interesa el plan Hospital / Red ($99,00/mes) de MedicApp.">Elegir Hospital / Red</a>
+   </article>
+  </div>
+  <div class="scroll"><table><thead><tr><th scope="col">Compara</th><th scope="col">Esencial</th><th scope="col">Integral</th><th scope="col">Hospital / Red</th></tr></thead><tbody><tr><th scope="row">Agenda, historia clínica y documentos</th><td class="si">✓<span class="sr"> Incluido</span></td><td class="si">✓<span class="sr"> Incluido</span></td><td class="si">✓<span class="sr"> Incluido</span></td></tr><tr><th scope="row">Equipo, recordatorios y ajustes</th><td class="si">✓<span class="sr"> Incluido</span></td><td class="si">✓<span class="sr"> Incluido</span></td><td class="si">✓<span class="sr"> Incluido</span></td></tr><tr><th scope="row">Ingresos y egresos</th><td class="si">✓<span class="sr"> Incluido</span></td><td class="si">✓<span class="sr"> Incluido</span></td><td class="si">✓<span class="sr"> Incluido</span></td></tr><tr><th scope="row">Órdenes y farmacia</th><td>–<span class="sr"> No incluido</span></td><td class="si">✓<span class="sr"> Incluido</span></td><td class="si">✓<span class="sr"> Incluido</span></td></tr><tr><th scope="row">Presupuestos</th><td>–<span class="sr"> No incluido</span></td><td class="si">✓<span class="sr"> Incluido</span></td><td class="si">✓<span class="sr"> Incluido</span></td></tr><tr><th scope="row">Médicos y especialidades</th><td>–<span class="sr"> No incluido</span></td><td class="si">✓<span class="sr"> Incluido</span></td><td class="si">✓<span class="sr"> Incluido</span></td></tr><tr><th scope="row">Reportes de producción</th><td>–<span class="sr"> No incluido</span></td><td>–<span class="sr"> No incluido</span></td><td class="si">✓<span class="sr"> Incluido</span></td></tr><tr><th scope="row">Equipo ilimitado y tablero directivo</th><td>–<span class="sr"> No incluido</span></td><td>–<span class="sr"> No incluido</span></td><td class="si">✓<span class="sr"> Incluido</span></td></tr></tbody></table></div>
+ </div>
+</section>
+
+<section class="white" id="whatsapp">
+ <div class="wrap split">
+  <div>
+   <h2>De la web a la cita, por WhatsApp</h2>
+   <ol>
+    <li><strong>El interesado escribe</strong> desde esta web con un mensaje ya preparado.</li>
+    <li><strong>Se agenda</strong> la demo o la cita en la conversación.</li>
+    <li><strong>WhatsApp API</strong> permite enviar la confirmación de la cita.</li>
+    <li><strong>Antes de la fecha,</strong> se envía el recordatorio al paciente.</li>
+   </ol>
+  </div>
+  <div id="demo">
+   <h2>Prueba la plataforma</h2>
+   <p>Recorre el demo y luego conversemos sobre cómo se adapta a tu consultorio o clínica.</p>
+   <div class="actions" style="margin-top:22px">
+    <a class="btn" href="https://medicapp-352v.vercel.app/plataforma" target="_blank" rel="noopener">Abrir el demo</a>
+    <a class="btn alt" data-wa="Hola, quiero agendar una demo guiada de MedicApp.">Agendar demo guiada</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Puedo migrar desde Excel o un cuaderno?</summary><p>Cuéntanos cómo guardas hoy tu información. Revisamos contigo qué se puede importar, qué habría que transcribir y cómo empezar sin frenar la consulta.</p></details>
+  <details><summary>¿Tendré acompañamiento para empezar?</summary><p>Sí. Te orientamos en la puesta en marcha. Escríbenos para confirmar los horarios y el alcance del soporte de tu plan.</p></details>
+  <details><summary>¿Qué plan me conviene?</summary><p>Esencial cubre la gestión de un consultorio. Integral suma órdenes, farmacia y presupuestos. Hospital / Red añade reportes de producción y tablero directivo.</p></details>
+ </div>
+</section>
+
+<section class="cta">
+ <div class="wrap">
+  <h2>Ordena tu consulta desde la próxima cita</h2>
+  <p>Cuéntanos cómo trabajas y te mostramos MedicApp.</p>
+  <a class="btn" data-wa="Hola, quiero ordenar mi consulta con MedicApp. ¿Podemos agendar una demo?">Solicitar demo por WhatsApp</a>
+ </div>
+</section>
+</main>
+
+<a class="float btn" data-wa="Hola, quiero información sobre MedicApp.">WhatsApp</a>
+
+<footer>MedicApp SaaS. CRM clínico e historia electrónica.</footer>
+
+<script>
+// NÚMERO DE WHATSAPP: código de país + número, solo dígitos (Venezuela: 58412XXXXXXX)
+const WHATSAPP = "58XXXXXXXXXX";
+
+document.querySelectorAll("[data-wa]").forEach(a => {
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.wa)}`;
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+
+const menu = document.getElementById("menu"), links = document.getElementById("links");
+const setMenu = open => {
+  links.classList.toggle("open", open);
+  menu.setAttribute("aria-expanded", open);
+};
+menu.onclick = () => setMenu(!links.classList.contains("open"));
+links.onclick = e => { if (e.target.closest("a")) setMenu(false); };
+
+const tabs = [...document.querySelectorAll("[role=tab]")];
+tabs.forEach(t => t.onclick = () => tabs.forEach(x => {
+  x.setAttribute("aria-selected", x === t);
+  document.getElementById(x.getAttribute("aria-controls")).hidden = x !== t;
+}));
+
+const zoom = document.getElementById("zoom");
+document.querySelectorAll(".shot img").forEach(img => {
+  const fail = () => { const s = document.createElement("span"); s.textContent = img.dataset.ph; img.replaceWith(s); };
+  if (img.complete && !img.naturalWidth) fail(); else img.onerror = fail;
+  img.tabIndex = 0;
+  img.onclick = () => { const z = zoom.querySelector("img"); z.src = img.src; z.alt = img.alt; zoom.showModal(); };
+  img.onkeydown = e => { if (e.key === "Enter") img.onclick(); };
+});
+</script>
+</body>
+</html>
