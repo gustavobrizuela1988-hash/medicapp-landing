@@ -23,6 +23,6 @@ module.exports = async (req, res) => {
   if (!n || !a || !/^\d{10,15}$/.test(t.replace(/[\s()+-]/g, ""))) return res.status(400).end();
   if (!token || !chat_id) return res.status(500).end();
 
-  const r = await api("sendMessage", { chat_id, text: `Nueva solicitud de demo MedicApp\nNombre: ${n} ${a}\nTeléfono: ${t}\nPlan: ${clean(plan) || "Sin definir"}` });
+  const r = await api("sendMessage", { chat_id, text: `Nueva solicitud de demo Saluxen\nNombre: ${n} ${a}\nTeléfono: ${t}\nPlan: ${clean(plan) || "Sin definir"}` });
   return res.status(r.ok ? 200 : 502).end();
 };
